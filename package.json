@@ -6,7 +6,7 @@
   "private": false,
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build",
+    "build": "GENERATE_SOURCEMAP=false react-scripts build && echo production > build/.build-env",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "lint": "eslint --ext .js,.jsx ./src",
@@ -14,8 +14,10 @@
     "clear-all": "rm -rf build node_modules",
     "re-start": "rm -rf build node_modules && yarn install && yarn start",
     "re-build": "rm -rf build node_modules && yarn install && yarn build",
-    "deploy": "firebase deploy --only hosting:admin-agan-adhigaram",
-    "build-and-deploy": "npm run build && firebase deploy --only hosting:admin-agan-adhigaram"
+    "deploy": "npm run build && firebase deploy --only hosting:admin --project production",
+    "build-and-deploy": "npm run deploy",
+    "build:staging": "REACT_APP_FIREBASE_ENV=staging GENERATE_SOURCEMAP=false react-scripts build && echo staging > build/.build-env && node scripts/mark-staging-build.js",
+    "deploy:staging": "npm run build:staging && firebase deploy --only hosting:admin --project staging"
   },
   "eslintConfig": {
     "extends": [

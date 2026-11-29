@@ -1,5 +1,19 @@
 {
   "projects": {
-    "default": "agan-adhigaram"
+    "default": "agan-adhigaram",
+    "production": "agan-adhigaram",
+    "staging": "agan-adhigaram-staging"
+  },
+  "targets": {
+    "agan-adhigaram": {
+      "hosting": {
+        "admin": ["admin-agan-adhigaram"]
+      }
+    },
+    "agan-adhigaram-staging": {
+      "hosting": {
+        "admin": ["admin-agan-adhigaram-staging"]
+      }
+    }
   }
 }

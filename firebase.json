@@ -1,7 +1,10 @@
 {
   "hosting": {
     "public": "build",
-    "site": "admin-agan-adhigaram",
+    "target": "admin",
+    "predeploy": [
+      "node scripts/check-build-target.js"
+    ],
     "ignore": [
       "firebase.json",
       "**/.*",
