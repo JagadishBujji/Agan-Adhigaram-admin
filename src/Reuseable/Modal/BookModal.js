@@ -579,6 +579,9 @@ export default function BookModal({ books, showModal, closeModal, book, updateBo
                         name="stock"
                         onChange={onChangeHandler}
                         value={bookUpdated.stock}
+                        helperText={
+                          bookUpdated.is_preorder ? 'Copies still open for pre-order. Shows Out of Stock at 0.' : ''
+                        }
                         required
                       />
                     </Item>

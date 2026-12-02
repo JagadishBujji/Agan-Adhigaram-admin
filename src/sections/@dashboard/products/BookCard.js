@@ -89,7 +89,7 @@ export default function BookCard({ book, setShowModal, setBookHandler, onDelete 
         </Stack>
         {book.is_preorder && (
           <Stack direction="row" alignItems="center" sx={{ color: '#9F3239', fontWeight: 600 }}>
-            Pre-order: {book.preorder_count || 0} copies
+            Pre-ordered so far: {book.preorder_count || 0} copies
             {book.expected_delivery_date ? ` - Expected ${formatDate(book.expected_delivery_date)}` : ''}
           </Stack>
         )}
